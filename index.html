@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arvin Vaziry — Applied Mathematics</title>
+<meta name="description" content="Arvin Vaziry — applied mathematician working on pattern formation, reaction-diffusion systems, and mathematical biology." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- MathJax: renders LaTeX in blog posts / notes -->
+<script>
+  window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+  :root {
+    --paper:      #F5F6F8;
+    --paper-warm: #EFF1F4;
+    --ink:        #13161C;
+    --ink-soft:   #4B535F;
+    --ink-faint:  #8A929E;
+    --indigo:     #2E3192;
+    --indigo-lit: #4A4FC0;
+    --teal:       #1F7A8C;
+    --amber:      #E0912E;
+    --line:       #E1E4EA;
+    --line-soft:  #EAEDF1;
+
+    --measure: 720px;
+    --pad: clamp(22px, 5vw, 56px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--indigo); text-decoration: none; }
+  a:hover { color: var(--teal); }
+
+  /* ---- shared shells ---- */
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--pad); }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 18px;
+  }
+
+  section { padding: clamp(56px, 9vw, 104px) 0; border-top: 1px solid var(--line); }
+
+  h2 {
+    font-family: "Spectral", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(26px, 4.2vw, 34px);
+    line-height: 1.15;
+    margin: 0 0 28px;
+    letter-spacing: -0.01em;
+  }
+
+  /* =================== HERO =================== */
+  header.hero {
+    position: relative;
+    overflow: hidden;
+    border-top: none;
+  }
+
+  #field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+  }
+  /* soft fade so text stays legible over the pattern */
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      radial-gradient(120% 80% at 20% 40%, var(--paper) 8%, transparent 60%),
+      linear-gradient(180deg, transparent 55%, var(--paper) 100%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: clamp(96px, 20vh, 190px) var(--pad) clamp(70px, 12vw, 130px);
+  }
+
+  .hero-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin: 0 0 22px;
+  }
+
+  h1 {
+    font-family: "Spectral", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(44px, 8.5vw, 82px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 0 0 26px;
+  }
+
+  .lede {
+    font-size: clamp(18px, 2.4vw, 21px);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 40ch;
+    margin: 0 0 34px;
+  }
+  .lede em { font-family: "Spectral", serif; font-style: italic; color: var(--ink); }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+  }
+  .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.55);
+    color: var(--ink-soft);
+    transition: border-color .18s, color .18s, background .18s;
+  }
+  .hero-links a:hover {
+    border-color: var(--indigo);
+    color: var(--indigo);
+    background: #fff;
+  }
+
+  /* =================== ABOUT =================== */
+  .prose p { margin: 0 0 20px; color: var(--ink-soft); }
+  .prose p strong { color: var(--ink); font-weight: 600; }
+
+  .affil {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 34px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .affil div { padding: 11px 0; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; gap: 20px; }
+  .affil div span:first-child { color: var(--ink-faint); letter-spacing: 0.04em; }
+  .affil div span:last-child { color: var(--ink); text-align: right; }
+
+  /* =================== RESEARCH =================== */
+  .topics { display: grid; gap: 0; }
+  .topic {
+    padding: 26px 0;
+    border-top: 1px solid var(--line-soft);
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: clamp(14px, 4vw, 40px);
+  }
+  .topic:first-child { border-top: none; }
+  .topic h3 {
+    margin: 0;
+    font-family: "Spectral", serif;
+    font-weight: 500;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--indigo);
+    line-height: 1.3;
+  }
+  .topic p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  @media (max-width: 620px) {
+    .topic { grid-template-columns: 1fr; gap: 8px; }
+  }
+
+  /* =================== PUBLICATIONS =================== */
+  .pub {
+    padding: 26px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .pub:first-of-type { border-top: none; }
+  .pub-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+    margin: 0 0 8px;
+  }
+  .pub-title {
+    font-family: "Spectral", serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .pub-authors { margin: 0 0 4px; font-size: 15px; color: var(--ink-soft); }
+  .pub-authors .me { color: var(--ink); font-weight: 600; }
+  .pub-venue { margin: 0 0 14px; font-size: 15px; color: var(--ink-soft); font-style: italic; font-family: "Spectral", serif; }
+  .pub-refs { display: flex; flex-wrap: wrap; gap: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
+  .pub-refs a {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink-soft);
+    transition: border-color .16s, color .16s;
+  }
+  .pub-refs a:hover { border-color: var(--indigo); color: var(--indigo); }
+
+  /* =================== WORK / CODE =================== */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    background: rgba(255,255,255,0.4);
+    transition: border-color .18s, transform .18s;
+  }
+  .card:hover { border-color: var(--indigo-lit); transform: translateY(-2px); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: "Spectral", serif;
+    font-weight: 500;
+    font-size: 19px;
+  }
+  .card p { margin: 0 0 16px; font-size: 15px; color: var(--ink-soft); }
+  .card .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .card a.go { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+
+  /* =================== CONTACT =================== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .contact-grid a {
+    background: var(--paper);
+    padding: 22px 24px;
+    display: block;
+    transition: background .16s;
+  }
+  .contact-grid a:hover { background: #fff; }
+  .contact-grid .k {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-grid .v { color: var(--ink); font-size: 15px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0 60px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="hero-tag">Applied Mathematics · Pattern Formation</p>
+    <h1>Arvin&nbsp;Vaziry</h1>
+    <p class="lede">
+      I study how simple local rules of diffusion and reaction assemble
+      themselves into organized structure — the <em>spots</em>, <em>spikes</em>,
+      and stripes that living systems and equations alike settle into.
+    </p>
+    <nav class="hero-links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#work">Code</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap prose">
+    <p class="eyebrow">About</p>
+    <h2>Localized patterns, and the mathematics that predicts them.</h2>
+    <p>
+      I am an applied mathematician finishing a PhD at <strong>Dalhousie University</strong>
+      under the supervision of Prof.&nbsp;Theodore Kolokolnikov, and beginning a
+      postdoctoral position at the <strong>University of Northern British Columbia</strong>
+      in the fall of 2026.
+    </p>
+    <p>
+      My work sits in singular perturbation theory and reaction-diffusion systems.
+      Using matched asymptotic expansions, I construct sharply localized solutions —
+      spikes and spots — and analyze when they persist, drift, or lose stability.
+      The through-line is a fondness for problems where a hard analytical result
+      and a clean numerical picture meet.
+    </p>
+
+    <div class="affil">
+      <div><span>Current</span><span>PhD Candidate, Dalhousie University</span></div>
+      <div><span>Incoming</span><span>Postdoctoral Fellow, UNBC · Aug 2026</span></div>
+      <div><span>Field</span><span>Reaction-Diffusion · Asymptotics · Math Biology</span></div>
+      <div><span>Based in</span><span>Halifax → Prince George, BC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research">
+  <div class="wrap">
+    <p class="eyebrow">Research</p>
+    <h2>What I work on</h2>
+    <div class="topics">
+      <div class="topic">
+        <h3>Localized patterns</h3>
+        <p>
+          Spike and spot solutions in the Schnakenberg and Gierer–Meinhardt models,
+          built through matched asymptotic expansions and the ground-state problem.
+          Existence via Lyapunov–Schmidt reduction, with the logarithmic structure
+          that makes these constructions delicate.
+        </p>
+      </div>
+      <div class="topic">
+        <h3>Stability</h3>
+        <p>
+          Nonlocal eigenvalue problems (NLEPs) and reduced stability matrices that
+          decide when a pattern holds together. Turing instabilities, dispersion
+          relations, and the spectra of lattice and multi-spot configurations.
+        </p>
+      </div>
+      <div class="topic">
+        <h3>Slow dynamics</h3>
+        <p>
+          The slow-scale motion of spikes as a gradient flow, driven by
+          Green's-function potentials. How localized peaks migrate, coarsen, and
+          arrange themselves toward energy-minimizing configurations.
+        </p>
+      </div>
+      <div class="topic">
+        <h3>Mathematical biology</h3>
+        <p>
+          Spatial models of infection spread with density-dependent diffusion, and
+          more exploratory work connecting bifurcation theory to disease dynamics.
+          Where the abstract analysis reaches back toward the phenomena.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Publications</p>
+    <h2>Selected work</h2>
+
+    <article class="pub">
+      <p class="pub-meta">2022 · JOURNAL ARTICLE</p>
+      <h3 class="pub-title">
+        Modelling of spatial infection spread through heterogeneous population:
+        from lattice to partial differential equation models
+      </h3>
+      <p class="pub-authors">
+        <span class="me">A. Vaziry</span>, T. Kolokolnikov, P. G. Kevrekidis
+      </p>
+      <p class="pub-venue">Royal Society Open Science, 9(10): 220064</p>
+      <div class="pub-refs">
+        <a href="https://doi.org/10.1098/rsos.220064" target="_blank" rel="noopener">DOI</a>
+        <a href="https://arxiv.org/abs/2110.04016" target="_blank" rel="noopener">arXiv</a>
+        <a href="https://royalsocietypublishing.org/doi/10.1098/rsos.220064" target="_blank" rel="noopener">Full text</a>
+      </div>
+    </article>
+
+    <!-- To add a paper, copy an <article class="pub"> block and edit it. -->
+
+    <p style="margin-top:26px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-faint);">
+      Full list on
+      <a href="https://scholar.google.com/citations?user=pQTWZKMAAAAJ" target="_blank" rel="noopener">Google&nbsp;Scholar</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ============ WORK / CODE ============ -->
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Code &amp; Projects</p>
+    <h2>Things I've built</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">React · Web App</span>
+        <h3>Foresight</h3>
+        <p>
+          A web app for AI-driven business forecasting — a side project exploring
+          how far a clean interface can carry a predictive model.
+        </p>
+        <a class="go" href="#" target="_blank" rel="noopener">View project →</a>
+      </div>
+      <div class="card">
+        <span class="tag">MATLAB · Numerics</span>
+        <h3>Pattern-formation code</h3>
+        <p>
+          Simulations and bifurcation-continuation routines for reaction-diffusion
+          systems: spike dynamics, dispersion relations, and figure generation.
+        </p>
+        <a class="go" href="https://github.com/yourusername" target="_blank" rel="noopener">On GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Get in touch</h2>
+    <div class="contact-grid">
+      <a href="mailto:arvin.vaziry@dal.ca">
+        <span class="k">Email</span>
+        <span class="v">arvin.vaziry@dal.ca</span>
+      </a>
+      <a href="https://scholar.google.com/citations?user=pQTWZKMAAAAJ" target="_blank" rel="noopener">
+        <span class="k">Google Scholar</span>
+        <span class="v">Publications &amp; citations</span>
+      </a>
+      <a href="https://www.researchgate.net/profile/Arvin-Vaziry" target="_blank" rel="noopener">
+        <span class="k">ResearchGate</span>
+        <span class="v">Arvin Vaziry</span>
+      </a>
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener">
+        <span class="k">GitHub</span>
+        <span class="v">Code &amp; projects</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Arvin Vaziry</span>
+    <span>Halifax · Prince George</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* -------------------------------------------------------------
+     Hero signature: localized "spots" undergoing slow-scale drift.
+     A nod to spike/spot solutions of reaction-diffusion systems
+     migrating toward equilibrium configurations. Rendered as soft
+     peaks in an indigo/amber field. Static if reduced-motion is set.
+  ------------------------------------------------------------- */
+  (function () {
+    const canvas = document.getElementById('field');
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, dpr, spots, t = 0, raf;
+
+    function seedSpots() {
+      // pseudo-random but stable arrangement
+      const base = [
+        [0.18, 0.30], [0.42, 0.62], [0.70, 0.28],
+        [0.86, 0.66], [0.30, 0.85], [0.62, 0.14],
+        [0.10, 0.66], [0.52, 0.40]
+      ];
+      spots = base.map((p, i) => ({
+        x: p[0], y: p[1],
+        r: 0.16 + 0.10 * ((i * 0.37) % 1),
+        px: 0.6 + (i % 3) * 0.5,      // drift phase
+        py: 0.4 + (i % 4) * 0.4,
+        sx: 0.010 + 0.006 * ((i * 0.19) % 1), // drift speed
+        sy: 0.008 + 0.006 * ((i * 0.23) % 1),
+        peak: i % 3 === 0             // some spots get an amber core
+      }));
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.parentElement.getBoundingClientRect();
+      W = rect.width; H = rect.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'multiply';
+      for (const s of spots) {
+        const cx = (s.x + 0.05 * Math.sin(t * s.sx + s.px)) * W;
+        const cy = (s.y + 0.05 * Math.cos(t * s.sy + s.py)) * H;
+        const rad = s.r * Math.min(W, H);
+
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        if (s.peak) {
+          g.addColorStop(0.0, 'rgba(224,145,46,0.30)');   // amber core
+          g.addColorStop(0.35, 'rgba(74,79,192,0.20)');
+          g.addColorStop(1.0, 'rgba(74,79,192,0.0)');
+        } else {
+          g.addColorStop(0.0, 'rgba(46,49,146,0.24)');    // indigo
+          g.addColorStop(0.5, 'rgba(31,122,140,0.10)');
+          g.addColorStop(1.0, 'rgba(31,122,140,0.0)');
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function loop() {
+      t += 1;
+      draw();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function init() {
+      resize();
+      seedSpots();
+      if (reduce) { draw(); }
+      else { cancelAnimationFrame(raf); loop(); }
+    }
+
+    window.addEventListener('resize', () => { resize(); if (reduce) draw(); });
+    // pause when tab hidden to save battery
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else if (!reduce) loop();
+    });
+
+    init();
+  })();
+</script>
+</body>
+</html>
