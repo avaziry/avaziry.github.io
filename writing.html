@@ -1,55 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Writing — Arvin Vaziry</title>
-<meta name="description" content="Notes, essays, and expository pieces by Arvin Vaziry." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-name" href="index.html">Arvin Vaziry</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="index.html#research">Research</a>
-      <a href="writing.html" class="active">Writing</a>
-      <a href="talks.html">Talks</a>
-      <a href="travel.html">Travel</a>
-    </div>
-  </div>
-</nav>
+---
+layout: default
+nav: writing
+title: Writing
+permalink: /writing/
+---
 
 <div class="page-head wrap">
   <h1>Writing</h1>
-  <p>Notes, expository pieces, and the occasional essay — mostly on pattern formation, asymptotics, and whatever else I'm thinking through.</p>
+  <p>Notes, expository pieces, and the occasional essay &mdash; mostly on pattern formation, asymptotics, and whatever else I'm thinking through.</p>
 </div>
 
 <div class="wrap" style="padding-bottom: clamp(60px,12vw,110px);">
 
-  <!-- ====== ONE ENTRY. Copy this block to add a new piece. ====== -->
-  <a class="entry" href="posts/example-note.html">
-    <span class="date">2026 · Note</span>
-    <div class="t">A worked note: slow-scale motion of a single spike</div>
-    <p class="d">A short, self-contained walk through how a localized spike drifts as a gradient flow — and a template for how these notes are formatted, math included.</p>
+  <!-- Posts on this site (auto-generated from _posts/) -->
+  {% if site.posts.size > 0 %}
+  <p class="eyebrow">On this site</p>
+  {% for post in site.posts %}
+  <a class="entry" href="{{ post.url | relative_url }}">
+    <span class="date">{{ post.date | date: "%Y" }}{% if post.kind %} &middot; {{ post.kind }}{% endif %}</span>
+    <div class="t">{{ post.title }}</div>
+    {% if post.excerpt %}<p class="d">{{ post.excerpt | strip_html | truncatewords: 32 }}</p>{% endif %}
   </a>
-  <!-- ====== END ENTRY ====== -->
+  {% endfor %}
+  {% endif %}
 
-  <!-- Add more entries above this line. Each links to a file in posts/. -->
+  <!-- External articles (from _data/external_writing.yml) -->
+  {% if site.data.external_writing.size > 0 %}
+  <p class="eyebrow" style="margin-top:56px;">Elsewhere</p>
+  {% for a in site.data.external_writing %}
+  <a class="entry" href="{{ a.url }}" target="_blank" rel="noopener">
+    <span class="date">{{ a.year }} &middot; {{ a.outlet }} &nearr;</span>
+    <div class="t">{{ a.title }}</div>
+  </a>
+  {% endfor %}
+  {% endif %}
 
 </div>
-
-<footer>
-  <div class="wrap-wide">
-    <span>© <span id="year"></span> Arvin Vaziry</span>
-    <span>Halifax · Prince George</span>
-  </div>
-</footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
-</html>

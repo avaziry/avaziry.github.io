@@ -1,0 +1,7 @@
+# Articles you've written elsewhere (Focus blog, guest posts, etc.).
+# These show under "Elsewhere" on the Writing page and link out.
+
+- title: "Your Focus blog article title"
+  outlet: "Focus blog"
+  url: "https://example.com/your-article"
+  year: 2025

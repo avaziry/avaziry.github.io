@@ -1,0 +1,16 @@
+# ============================================================
+# Add a paper by copying one block below and editing it.
+# `image` is optional — drop a thumbnail in assets/img/papers/
+# and point to it. Remove the image line if you don't have one.
+# `links` can be any label/url pairs (DOI, arXiv, PDF, code...).
+# ============================================================
+
+- title: "Modelling of spatial infection spread through heterogeneous population: from lattice to partial differential equation models"
+  authors: "A. Vaziry, T. Kolokolnikov, P. G. Kevrekidis"
+  venue: "Royal Society Open Science, 9(10): 220064"
+  year: 2022
+  image: /assets/img/papers/infection-spread.png
+  links:
+    - { label: "DOI", url: "https://doi.org/10.1098/rsos.220064" }
+    - { label: "arXiv", url: "https://arxiv.org/abs/2110.04016" }
+    - { label: "Full text", url: "https://royalsocietypublishing.org/doi/10.1098/rsos.220064" }

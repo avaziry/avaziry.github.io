@@ -1,1 +1,1 @@
-Put travel photos here (jpg/png), ~1600px wide.
+Save your hero photo here as hero.jpg (square crop works best).

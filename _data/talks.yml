@@ -1,0 +1,20 @@
+# Talks & presentations. Copy a block to add one.
+#   video:  a YouTube video ID (the part after v= or /embed/). Optional.
+#           Upload as "Unlisted" on YouTube if you want it private-by-link.
+#   slides: path to a PDF you put in assets/slides/. Optional.
+#   links:  any extra label/url pairs. Optional.
+
+- title: "Slow-scale dynamics of spikes in reaction-diffusion systems"
+  venue: "Applied Mathematics Seminar, Dalhousie University"
+  year: 2026
+  kind: "Seminar"
+  video: "dQw4w9WgXcQ"
+  slides: /assets/slides/example-talk.pdf
+
+- title: "From lattice models to PDEs for spatial infection spread"
+  venue: "Conference name, City"
+  year: 2025
+  kind: "Conference"
+  slides: /assets/slides/example-talk.pdf
+  links:
+    - { label: "Related paper", url: "https://arxiv.org/abs/2110.04016" }

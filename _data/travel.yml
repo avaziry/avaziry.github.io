@@ -1,0 +1,17 @@
+# Travel photos. Put images in assets/img/travel/ and add a block per photo.
+# Until a real file exists at the path, a tasteful "add photo" placeholder shows.
+
+- image: /assets/img/travel/halifax.jpg
+  caption: "Halifax, Nova Scotia"
+
+- image: /assets/img/travel/prince-george.jpg
+  caption: "Prince George, BC"
+
+- image: /assets/img/travel/trip-01.jpg
+  caption: "Add a caption"
+
+- image: /assets/img/travel/trip-02.jpg
+  caption: "Add a caption"
+
+- image: /assets/img/travel/trip-03.jpg
+  caption: "Add a caption"

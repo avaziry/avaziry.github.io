@@ -1,42 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Arvin Vaziry — Applied Mathematics</title>
-<meta name="description" content="Arvin Vaziry — applied mathematician working on pattern formation, reaction-diffusion systems, and mathematical biology." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+---
+layout: default
+nav: home
+title: Arvin Vaziry — Applied Mathematics
+---
 
-<!-- ====== NAV (same on every page — edit here, then paste to others) ====== -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-name" href="index.html">Arvin Vaziry</a>
-    <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="index.html#research">Research</a>
-      <a href="writing.html">Writing</a>
-      <a href="talks.html">Talks</a>
-      <a href="travel.html">Travel</a>
-    </div>
-  </div>
-</nav>
-
-<!-- ====== HERO ====== -->
+<!-- ====== HERO (with photo) ====== -->
 <header class="hero">
   <canvas id="field" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <p class="hero-tag">Applied Mathematics · Pattern Formation</p>
-    <h1>Arvin&nbsp;Vaziry</h1>
-    <p class="lede">
-      I study how simple local rules of diffusion and reaction assemble themselves
-      into organized structure — the <em>spots</em>, <em>spikes</em>, and stripes
-      that living systems and equations alike settle into.
-    </p>
+  <div class="hero-inner hero-grid">
+    <div class="hero-text">
+      <p class="hero-tag">Applied Mathematics &middot; Pattern Formation</p>
+      <h1>Arvin&nbsp;Vaziry</h1>
+      <p class="lede">
+        I study how simple local rules of diffusion and reaction assemble themselves
+        into organized structure &mdash; the <em>spots</em>, <em>spikes</em>, and stripes
+        that living systems and equations alike settle into.
+      </p>
+    </div>
+    <div class="hero-photo">
+      <!-- Put your photo at assets/img/hero.jpg (square works best).
+           Until then, a placeholder with your initials shows. -->
+      <img src="{{ '/assets/img/hero.jpg' | relative_url }}" alt="Arvin Vaziry"
+           onerror="this.style.display='none'; this.parentElement.classList.add('noimg');">
+      <span class="initials" aria-hidden="true">AV</span>
+    </div>
   </div>
 </header>
 
@@ -53,16 +40,14 @@
     </p>
     <p>
       My work sits in singular perturbation theory and reaction-diffusion systems.
-      Using matched asymptotic expansions, I construct sharply localized solutions —
-      spikes and spots — and analyze when they persist, drift, or lose stability.
-      The through-line is a fondness for problems where a hard analytical result and
-      a clean numerical picture meet.
+      Using matched asymptotic expansions, I construct sharply localized solutions &mdash;
+      spikes and spots &mdash; and analyze when they persist, drift, or lose stability.
     </p>
     <div class="affil">
       <div><span>Current</span><span>PhD Candidate, Dalhousie University</span></div>
-      <div><span>Incoming</span><span>Postdoctoral Fellow, UNBC · Aug 2026</span></div>
-      <div><span>Field</span><span>Reaction-Diffusion · Asymptotics · Math Biology</span></div>
-      <div><span>Based in</span><span>Halifax → Prince George, BC</span></div>
+      <div><span>Incoming</span><span>Postdoctoral Fellow, UNBC &middot; Aug 2026</span></div>
+      <div><span>Field</span><span>Reaction-Diffusion &middot; Asymptotics &middot; Math Biology</span></div>
+      <div><span>Based in</span><span>Halifax &rarr; Prince George, BC</span></div>
     </div>
   </div>
 </section>
@@ -72,42 +57,58 @@
   <div class="wrap">
     <p class="eyebrow">Research</p>
     <h2>What I work on</h2>
-    <div class="topic">
-      <h3>Localized patterns</h3>
-      <p>Spike and spot solutions in the Schnakenberg and Gierer–Meinhardt models, built through matched asymptotic expansions and the ground-state problem, with existence via Lyapunov–Schmidt reduction.</p>
-    </div>
-    <div class="topic">
-      <h3>Stability</h3>
-      <p>Nonlocal eigenvalue problems (NLEPs) and reduced stability matrices that decide when a pattern holds together. Turing instabilities, dispersion relations, and the spectra of multi-spot configurations.</p>
-    </div>
-    <div class="topic">
-      <h3>Slow dynamics</h3>
-      <p>The slow-scale motion of spikes as a gradient flow driven by Green's-function potentials — how localized peaks migrate, coarsen, and arrange toward energy-minimizing configurations.</p>
-    </div>
-    <div class="topic">
-      <h3>Mathematical biology</h3>
-      <p>Spatial models of infection spread with density-dependent diffusion, and more exploratory work connecting bifurcation theory to disease dynamics.</p>
+    <ul class="worklist">
+      <li><strong>Localized patterns.</strong> Spike and spot solutions in the Schnakenberg and Gierer&ndash;Meinhardt models, via matched asymptotics and Lyapunov&ndash;Schmidt reduction.</li>
+      <li><strong>Stability.</strong> Nonlocal eigenvalue problems (NLEPs), Turing instabilities, and reduced stability matrices for multi-spot configurations.</li>
+      <li><strong>Slow dynamics.</strong> The slow-scale motion of spikes as a gradient flow driven by Green's-function potentials.</li>
+      <li><strong>Mathematical biology.</strong> Spatial models of infection spread, and exploratory links between bifurcation theory and disease dynamics.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====== CURRENT PROJECTS (from _data/projects.yml) ====== -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Current projects</p>
+    <h2>What's on the desk right now</h2>
+    <div class="projects">
+      {% for p in site.data.projects %}
+      <div class="project">
+        <div class="project-head">
+          <h3>{{ p.title }}</h3>
+          {% if p.status %}<span class="status">{{ p.status }}</span>{% endif %}
+        </div>
+        <p>{{ p.blurb }}</p>
+      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- ====== PUBLICATIONS ====== -->
+<!-- ====== PUBLICATIONS (from _data/publications.yml) ====== -->
 <section id="publications">
   <div class="wrap">
     <p class="eyebrow">Publications</p>
     <h2>Selected work</h2>
-    <article class="pub">
-      <p class="pub-meta">2022 · JOURNAL ARTICLE</p>
-      <h3 class="pub-title">Modelling of spatial infection spread through heterogeneous population: from lattice to partial differential equation models</h3>
-      <p class="pub-authors"><span class="me">A. Vaziry</span>, T. Kolokolnikov, P. G. Kevrekidis</p>
-      <p class="pub-venue">Royal Society Open Science, 9(10): 220064</p>
-      <div class="refs">
-        <a href="https://doi.org/10.1098/rsos.220064" target="_blank" rel="noopener">DOI</a>
-        <a href="https://arxiv.org/abs/2110.04016" target="_blank" rel="noopener">arXiv</a>
-        <a href="https://royalsocietypublishing.org/doi/10.1098/rsos.220064" target="_blank" rel="noopener">Full text</a>
+    {% for pub in site.data.publications %}
+    <article class="pub {% if pub.image %}has-img{% endif %}">
+      {% if pub.image %}
+      <div class="pub-thumb">
+        <img src="{{ pub.image | relative_url }}" alt="{{ pub.title }}"
+             onerror="this.closest('.pub').classList.remove('has-img'); this.parentElement.remove();">
+      </div>
+      {% endif %}
+      <div class="pub-body">
+        <p class="pub-meta">{{ pub.year }} &middot; JOURNAL ARTICLE</p>
+        <h3 class="pub-title">{{ pub.title }}</h3>
+        <p class="pub-authors">{{ pub.authors | replace: "A. Vaziry", "<span class='me'>A. Vaziry</span>" }}</p>
+        <p class="pub-venue">{{ pub.venue }}</p>
+        <div class="refs">
+          {% for l in pub.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+        </div>
       </div>
     </article>
-    <!-- To add a paper: copy the <article class="pub">…</article> block above and edit it. -->
+    {% endfor %}
     <p style="margin-top:26px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-faint);">
       Full list on <a href="https://scholar.google.com/citations?user=pQTWZKMAAAAJ" target="_blank" rel="noopener">Google&nbsp;Scholar</a>.
     </p>
@@ -128,57 +129,21 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap-wide">
-    <span>© <span id="year"></span> Arvin Vaziry</span>
-    <span>Halifax · Prince George</span>
-  </div>
-</footer>
-
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* Hero signature: localized spots undergoing slow-scale drift —
-     a nod to spike/spot solutions migrating toward equilibrium. */
+  /* Hero signature: localized spots undergoing slow-scale drift. */
   (function () {
     const canvas = document.getElementById('field');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W, H, dpr, spots, t = 0, raf;
-
-    function seedSpots() {
-      const base = [[0.18,0.30],[0.42,0.62],[0.70,0.28],[0.86,0.66],[0.30,0.85],[0.62,0.14],[0.10,0.66],[0.52,0.40]];
-      spots = base.map((p,i)=>({x:p[0],y:p[1],r:0.16+0.10*((i*0.37)%1),px:0.6+(i%3)*0.5,py:0.4+(i%4)*0.4,sx:0.010+0.006*((i*0.19)%1),sy:0.008+0.006*((i*0.23)%1),peak:i%3===0}));
-    }
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio||1,2);
-      const rect = canvas.parentElement.getBoundingClientRect();
-      W=rect.width; H=rect.height;
-      canvas.width=W*dpr; canvas.height=H*dpr;
-      canvas.style.width=W+'px'; canvas.style.height=H+'px';
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-    }
-    function draw() {
-      ctx.clearRect(0,0,W,H);
-      ctx.globalCompositeOperation='multiply';
-      for (const s of spots) {
-        const cx=(s.x+0.05*Math.sin(t*s.sx+s.px))*W;
-        const cy=(s.y+0.05*Math.cos(t*s.sy+s.py))*H;
-        const rad=s.r*Math.min(W,H);
-        const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
-        if (s.peak){g.addColorStop(0,'rgba(224,145,46,0.30)');g.addColorStop(0.35,'rgba(74,79,192,0.20)');g.addColorStop(1,'rgba(74,79,192,0)');}
-        else{g.addColorStop(0,'rgba(46,49,146,0.24)');g.addColorStop(0.5,'rgba(31,122,140,0.10)');g.addColorStop(1,'rgba(31,122,140,0)');}
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.fill();
-      }
-      ctx.globalCompositeOperation='source-over';
-    }
-    function loop(){ t+=1; draw(); raf=requestAnimationFrame(loop); }
-    function init(){ resize(); seedSpots(); reduce?draw():(cancelAnimationFrame(raf),loop()); }
-    window.addEventListener('resize',()=>{resize(); if(reduce)draw();});
-    document.addEventListener('visibilitychange',()=>{ if(document.hidden)cancelAnimationFrame(raf); else if(!reduce)loop(); });
+    function seed(){const b=[[0.18,0.30],[0.42,0.62],[0.70,0.28],[0.86,0.66],[0.30,0.85],[0.62,0.14],[0.10,0.66],[0.52,0.40]];spots=b.map((p,i)=>({x:p[0],y:p[1],r:0.16+0.10*((i*0.37)%1),px:0.6+(i%3)*0.5,py:0.4+(i%4)*0.4,sx:0.010+0.006*((i*0.19)%1),sy:0.008+0.006*((i*0.23)%1),peak:i%3===0}));}
+    function resize(){dpr=Math.min(window.devicePixelRatio||1,2);const r=canvas.parentElement.getBoundingClientRect();W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}
+    function draw(){ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='multiply';for(const s of spots){const cx=(s.x+0.05*Math.sin(t*s.sx+s.px))*W;const cy=(s.y+0.05*Math.cos(t*s.sy+s.py))*H;const rad=s.r*Math.min(W,H);const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);if(s.peak){g.addColorStop(0,'rgba(224,145,46,0.30)');g.addColorStop(0.35,'rgba(74,79,192,0.20)');g.addColorStop(1,'rgba(74,79,192,0)');}else{g.addColorStop(0,'rgba(46,49,146,0.24)');g.addColorStop(0.5,'rgba(31,122,140,0.10)');g.addColorStop(1,'rgba(31,122,140,0)');}ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.fill();}ctx.globalCompositeOperation='source-over';}
+    function loop(){t+=1;draw();raf=requestAnimationFrame(loop);}
+    function init(){resize();seed();reduce?draw():(cancelAnimationFrame(raf),loop());}
+    window.addEventListener('resize',()=>{resize();if(reduce)draw();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduce)loop();});
     init();
   })();
 </script>
-</body>
-</html>

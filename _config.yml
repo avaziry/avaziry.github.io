@@ -1,0 +1,28 @@
+title: Arvin Vaziry
+tagline: Applied Mathematics
+description: >-
+  Arvin Vaziry — applied mathematician working on pattern formation,
+  reaction-diffusion systems, and mathematical biology.
+author: Arvin Vaziry
+
+# IMPORTANT: set this to your live address once you know it.
+# For a user site named  yourusername.github.io  use that URL and leave baseurl empty.
+url: "https://avaziry.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: /writing/:title/
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

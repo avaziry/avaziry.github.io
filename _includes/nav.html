@@ -1,0 +1,12 @@
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="{{ '/' | relative_url }}">Arvin Vaziry</a>
+    <div class="nav-links">
+      <a href="{{ '/' | relative_url }}"            class="{% if page.nav == 'home' %}active{% endif %}">Home</a>
+      <a href="{{ '/#research' | relative_url }}">Research</a>
+      <a href="{{ '/writing/' | relative_url }}"    class="{% if page.nav == 'writing' %}active{% endif %}">Writing</a>
+      <a href="{{ '/talks/' | relative_url }}"       class="{% if page.nav == 'talks' %}active{% endif %}">Talks</a>
+      <a href="{{ '/travel/' | relative_url }}"      class="{% if page.nav == 'travel' %}active{% endif %}">Travel</a>
+    </div>
+  </div>
+</nav>

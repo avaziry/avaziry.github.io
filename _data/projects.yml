@@ -1,0 +1,14 @@
+# Your current / ongoing projects. Copy a block to add one.
+# `status` is a short tag shown in mono type (e.g. In progress, Preprint soon).
+
+- title: "Slow-scale spike dynamics"
+  status: "In progress"
+  blurb: "Reducing the motion of localized spikes to a gradient flow driven by Green's-function potentials."
+
+- title: "Multi-spot stability on lattices"
+  status: "In progress"
+  blurb: "Reduced stability matrices and eigenvalue decoupling for periodic spot configurations."
+
+- title: "Bifurcation theory & disease dynamics"
+  status: "Exploratory"
+  blurb: "Connecting pattern-forming bifurcations to models of disease progression."

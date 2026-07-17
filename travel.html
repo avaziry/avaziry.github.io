@@ -1,91 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Travel — Arvin Vaziry</title>
-<meta name="description" content="Photographs from travels — Arvin Vaziry." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-name" href="index.html">Arvin Vaziry</a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="index.html#research">Research</a>
-      <a href="writing.html">Writing</a>
-      <a href="talks.html">Talks</a>
-      <a href="travel.html" class="active">Travel</a>
-    </div>
-  </div>
-</nav>
+---
+layout: default
+nav: travel
+title: Travel
+permalink: /travel/
+---
 
 <div class="page-head wrap">
   <h1>Travel</h1>
-  <p>A slower archive — places I've been, away from the whiteboard. Click any photo to enlarge.</p>
+  <p>A slower archive &mdash; places I've been, away from the whiteboard. Click any photo to enlarge.</p>
 </div>
 
 <div class="wrap-wide" style="padding-bottom: clamp(60px,12vw,110px);">
   <div class="gallery" id="gallery">
-
-    <!-- ====== ONE PHOTO. Copy a <figure> to add more. ======
-         Put the image file in assets/img/ and point src at it.
-         The caption shows on hover. Placeholders below show "add photo"
-         until you replace the src with a real file. -->
-
+    {% for shot in site.data.travel %}
     <figure class="shot placeholder">
-      <img alt="Halifax waterfront" src="assets/img/halifax.jpg"
-           onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');">
-      <figcaption class="cap">Halifax, Nova Scotia</figcaption>
+      <img alt="{{ shot.caption }}" src="{{ shot.image | relative_url }}"
+           onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');"
+           onload="this.parentElement.classList.remove('placeholder');">
+      <figcaption class="cap">{{ shot.caption }}</figcaption>
     </figure>
-
-    <figure class="shot placeholder">
-      <img alt="Prince George" src="assets/img/prince-george.jpg"
-           onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');">
-      <figcaption class="cap">Prince George, BC</figcaption>
-    </figure>
-
-    <figure class="shot placeholder">
-      <img alt="A trip" src="assets/img/trip-01.jpg"
-           onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');">
-      <figcaption class="cap">Add a caption here</figcaption>
-    </figure>
-
-    <figure class="shot placeholder">
-      <img alt="A trip" src="assets/img/trip-02.jpg"
-           onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');">
-      <figcaption class="cap">Add a caption here</figcaption>
-    </figure>
-
-    <figure class="shot placeholder">
-      <img alt="A trip" src="assets/img/trip-03.jpg"
-           onerror="this.style.display='none'; this.parentElement.classList.add('placeholder');">
-      <figcaption class="cap">Add a caption here</figcaption>
-    </figure>
-
-    <!-- ====== END PHOTO ====== -->
-
+    {% endfor %}
   </div>
 </div>
 
-<!-- lightbox overlay -->
 <div class="lightbox" id="lightbox"><img alt="" id="lightbox-img" src=""></div>
 
-<footer>
-  <div class="wrap-wide">
-    <span>© <span id="year"></span> Arvin Vaziry</span>
-    <span>Halifax · Prince George</span>
-  </div>
-</footer>
-
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  // click-to-enlarge lightbox (only for real, loaded images)
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   document.getElementById('gallery').addEventListener('click', function (e) {
@@ -97,5 +37,3 @@
   lb.addEventListener('click', () => lb.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>
-</body>
-</html>
