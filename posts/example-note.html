@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slow-scale motion of a single spike — Arvin Vaziry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- NOTE: this file is inside posts/, so the stylesheet path is ../style.css -->
+<link rel="stylesheet" href="../style.css">
+<!-- MathJax renders $inline$ and $$display$$ LaTeX -->
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="../index.html">Arvin Vaziry</a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../writing.html" class="active">Writing</a>
+      <a href="../talks.html">Talks</a>
+      <a href="../travel.html">Travel</a>
+    </div>
+  </div>
+</nav>
+
+<article class="article">
+  <a class="back" href="../writing.html">← Writing</a>
+  <h1>Slow-scale motion of a single spike</h1>
+  <p class="meta">2026 · A worked note</p>
+
+  <p>
+    This is a template note — replace the text with your own. It shows how prose,
+    inline math like $u(x,t)$, display equations, quotes, and code all render.
+    Delete what you don't need.
+  </p>
+
+  <h2>The idea in one line</h2>
+  <p>
+    A spike sitting at position $x_0(t)$ doesn't stay put: it drifts slowly, and to
+    leading order that drift is a gradient flow of a potential built from the
+    Green's function of the domain.
+  </p>
+
+  <p>Concretely, the reduced dynamics take the form</p>
+  <p>$$ \frac{dx_0}{dt} = -\,\gamma\, \nabla_{x_0}\, \mathcal{H}(x_0), $$</p>
+  <p>
+    where $\mathcal{H}$ is the regular part of the Green's function and $\gamma>0$
+    collects the constants from the inner problem. The spike rolls downhill on
+    $\mathcal{H}$ until it reaches a critical point.
+  </p>
+
+  <blockquote>
+    A localized peak, left alone, will always migrate toward the configuration that
+    minimizes its interaction energy.
+  </blockquote>
+
+  <h2>A snippet of code</h2>
+  <p>And here's how a code block looks, if you want to share a routine:</p>
+  <pre><code>% integrate the reduced spike ODE
+x = x0;
+for k = 1:N
+    x = x - dt * gamma * gradH(x);
+end</code></pre>
+
+  <p>
+    That's the whole template. To write a new note, copy this file, rename it,
+    edit the content, and add a matching link on the Writing page.
+  </p>
+
+  <p style="margin-top:40px;"><a class="back" href="../writing.html">← Back to Writing</a></p>
+</article>
+
+<footer>
+  <div class="wrap-wide">
+    <span>© <span id="year"></span> Arvin Vaziry</span>
+    <span>Halifax · Prince George</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

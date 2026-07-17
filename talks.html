@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Talks — Arvin Vaziry</title>
+<meta name="description" content="Presentations and talks by Arvin Vaziry." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="index.html">Arvin Vaziry</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#research">Research</a>
+      <a href="writing.html">Writing</a>
+      <a href="talks.html" class="active">Talks</a>
+      <a href="travel.html">Travel</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head wrap">
+  <h1>Talks</h1>
+  <p>Presentations, seminars, and conference talks — with slides and recordings where they exist.</p>
+</div>
+
+<div class="wrap" style="padding-bottom: clamp(60px,12vw,110px);">
+
+  <!-- ====== A TALK WITH AN EMBEDDED VIDEO ======
+       Upload the recording to YouTube (it can be "Unlisted" so it's private
+       unless shared), then paste its ID into the src below, after /embed/. -->
+  <div class="talk">
+    <span class="when">2026 · Seminar</span>
+    <h3>Slow-scale dynamics of spikes in reaction-diffusion systems</h3>
+    <p class="where">Applied Mathematics Seminar, Dalhousie University</p>
+    <div class="embed">
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              title="Talk recording" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </div>
+    <div class="refs">
+      <a href="assets/slides/example-talk.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+    </div>
+  </div>
+
+  <!-- ====== A TALK WITH JUST SLIDES / LINKS (copy this block to add more) ====== -->
+  <div class="talk">
+    <span class="when">2025 · Conference</span>
+    <h3>From lattice models to PDEs for spatial infection spread</h3>
+    <p class="where">Conference name, City</p>
+    <div class="refs">
+      <a href="assets/slides/example-talk.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+      <a href="https://arxiv.org/abs/2110.04016" target="_blank" rel="noopener">Related paper</a>
+    </div>
+  </div>
+  <!-- ====== END TALK ====== -->
+
+  <!-- Add more talks above this line. Put slide PDFs in assets/slides/. -->
+
+</div>
+
+<footer>
+  <div class="wrap-wide">
+    <span>© <span id="year"></span> Arvin Vaziry</span>
+    <span>Halifax · Prince George</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
